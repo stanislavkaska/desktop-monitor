@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Desktop Monitor — Rainmeter 5.0 a Windows 11</title>
+  <meta name="description" content="Celovýškový systémový monitor pro Rainmeter 5.0 v designu Midnight Sapphire Glass se živými grafy CPU, GPU, RAM, disku, sítě a oficiálními týdenními a 5h limity Google Antigravity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- Navigace -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-pill" aria-hidden="true"></span>
+        <span>Antigravity <strong>Monitor</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="#nahled">Náhled</a>
+        <a href="#moduly">Moduly</a>
+        <a href="#tapety">Tapety</a>
+        <a href="#instalace">Instalace</a>
+        <a href="https://github.com/stanislavkaska/desktop-monitor" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interaktivní náhled plochy -->
+    <section class="hero" id="nahled">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="badge">Rainmeter 5.0</span>
+            <span class="badge">Windows 11</span>
+            <span class="badge">Antigravity CLI (<code>agy</code>)</span>
+          </div>
+          <h1>Systémový monitor<br />a limity <span class="gradient-text">Antigravity</span><br />přímo na ploše</h1>
+          <p class="hero-lead">
+            Jednotný celovýškový postranní panel v designu <strong>Midnight Sapphire Glass</strong>.
+            Sledujte živou frekvenci procesoru, grafiku, paměť, disk, síť i oficiální týdenní a 5hodinové kvóty Antigravity — doplněno o sadu 3D tapet na míru.
+          </p>
+          <div class="hero-actions">
+            <a href="#instalace" class="btn btn-primary">Rychlá instalace</a>
+            <a href="#tapety" class="btn btn-secondary">Stáhnout 3D tapety</a>
+            <a href="https://github.com/stanislavkaska/desktop-monitor" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Zdrojové kódy →</a>
+          </div>
+        </div>
+
+        <!-- Přepínač Plocha / Zamykací obrazovka -->
+        <div class="preview-toolbar">
+          <div class="segmented" role="tablist" aria-label="Režim náhledu">
+            <button class="seg-btn active" data-mode="desktop" role="tab" aria-selected="true">Plocha + Rainmeter</button>
+            <button class="seg-btn" data-mode="lockscreen" role="tab" aria-selected="false">Zamykací obrazovka</button>
+          </div>
+          <span class="preview-hint">Živá interaktivní simulace · 1920×1200 (16:10)</span>
+        </div>
+
+        <!-- Simulovaný Windows 11 monitor -->
+        <div class="monitor-frame">
+          <!-- Režim 1: Plocha s živým Rainmeter panelem -->
+          <div class="screen-view active" id="view-desktop">
+            <img src="assets/wallpaper-desktop.jpg" alt="Antigravity Midnight Sapphire tapeta plochy" class="screen-bg" />
+
+            <!-- Rainmeter Midnight Sapphire Sidebar -->
+            <aside class="rm-sidebar" aria-label="Živá simulace Rainmeter panelu">
+              <!-- 1. Procesor -->
+              <div class="rm-card">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Procesor</div>
+                  <div class="rm-val" id="sim-cpu-val">2.42 GHz · 12%</div>
+                </div>
+                <div class="rm-track"><div class="rm-fill" id="sim-cpu-bar" style="width:12%"></div></div>
+                <div class="rm-sub">Ryzen AI 7 445 · 6 jader / 12 vláken</div>
+                <div class="rm-graph-well"><canvas id="chart-cpu" width="230" height="28"></canvas></div>
+              </div>
+
+              <!-- 2. Grafika -->
+              <div class="rm-card">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Grafika</div>
+                  <div class="rm-val" id="sim-gpu-val">4%</div>
+                </div>
+                <div class="rm-track"><div class="rm-fill" id="sim-gpu-bar" style="width:4%"></div></div>
+                <div class="rm-sub" id="sim-gpu-sub">Radeon 840M · Paměť: 1.54 GB</div>
+                <div class="rm-graph-well"><canvas id="chart-gpu" width="230" height="28"></canvas></div>
+              </div>
+
+              <!-- 3. Paměť -->
+              <div class="rm-card">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Paměť</div>
+                  <div class="rm-val" id="sim-ram-val">9.1 / 31.2 GB (29%)</div>
+                </div>
+                <div class="rm-track"><div class="rm-fill" id="sim-ram-bar" style="width:29%"></div></div>
+                <div class="rm-sub" id="sim-ram-sub">LPDDR5X 7500 MHz · Volná: 22.1 GB</div>
+                <div class="rm-graph-well"><canvas id="chart-ram" width="230" height="28"></canvas></div>
+              </div>
+
+              <!-- 4. Disk -->
+              <div class="rm-card">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Disk</div>
+                  <div class="rm-val">102 / 930 GB (11%)</div>
+                </div>
+                <div class="rm-track"><div class="rm-fill" style="width:11%"></div></div>
+                <div class="rm-sub" id="sim-disk-sub">Volné: 827.8 GB · Aktivita: 1.4%</div>
+                <div class="rm-graph-well"><canvas id="chart-disk" width="230" height="28"></canvas></div>
+              </div>
+
+              <!-- 5. Síť -->
+              <div class="rm-card">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Síť</div>
+                </div>
+                <div class="rm-net-row">
+                  <span class="rm-net-down" id="sim-net-down">▼ 148.2 kB/s</span>
+                  <span class="rm-net-up" id="sim-net-up">▲ 24.6 kB/s</span>
+                </div>
+                <div class="rm-graph-well"><canvas id="chart-net" width="230" height="26"></canvas></div>
+              </div>
+
+              <!-- 6. Antigravity -->
+              <div class="rm-card rm-card-ag" id="sim-ag-card" title="Kliknutím simulujete obnovení limitů">
+                <div class="rm-head">
+                  <div class="rm-title"><span class="rm-pill"></span>Antigravity</div>
+                  <div class="rm-sub-right" id="sim-ag-time">čerpání · 17:01</div>
+                </div>
+
+                <div class="rm-ag-item">
+                  <div class="rm-ag-top"><span>Gemini · týden</span><span class="rm-val-sm">2%</span></div>
+                  <div class="rm-track"><div class="rm-fill" style="width:2%"></div></div>
+                  <div class="rm-sub-xs">Reset: 27.12. 16:02 (2d 14h)</div>
+                </div>
+
+                <div class="rm-ag-item">
+                  <div class="rm-ag-top"><span>Gemini · 5h</span><span class="rm-val-sm">17%</span></div>
+                  <div class="rm-track"><div class="rm-fill" style="width:17%"></div></div>
+                  <div class="rm-sub-xs">Reset: 25.12. 04:37 (3h 07m)</div>
+                </div>
+
+                <div class="rm-ag-item">
+                  <div class="rm-ag-top"><span>Claude/GPT · týden</span><span class="rm-val-sm">73%</span></div>
+                  <div class="rm-track"><div class="rm-fill" style="width:73%"></div></div>
+                  <div class="rm-sub-xs">Reset: 28.12. 11:03 (3d 9h)</div>
+                </div>
+
+                <div class="rm-ag-item">
+                  <div class="rm-ag-top"><span>Claude/GPT · 5h</span><span class="rm-val-sm">0%</span></div>
+                  <div class="rm-track"><div class="rm-fill" style="width:0%"></div></div>
+                  <div class="rm-sub-xs">Plný limit</div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Windows 11 Taskbar -->
+            <div class="win-taskbar" aria-hidden="true">
+              <div class="tb-icons">
+                <span class="tb-win"></span>
+                <span class="tb-dot"></span>
+                <span class="tb-dot"></span>
+                <span class="tb-ag" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+                    <defs>
+                      <linearGradient id="agTbGrad" x1="4" y1="28" x2="28" y2="4" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2563EB" />
+                        <stop offset="55%" stop-color="#38BDF8" />
+                        <stop offset="100%" stop-color="#BAE6FD" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M16 4C11.6 4 9.2 13.8 5.2 24.4C4.5 26.2 6.3 27.6 8 26.5C11.4 24.2 12.6 19.6 16 19.6C19.4 19.6 20.6 24.2 24 26.5C25.7 27.6 27.5 26.2 26.8 24.4C22.8 13.8 20.4 4 16 4Z" fill="url(#agTbGrad)" />
+                  </svg>
+                </span>
+                <span class="tb-dot"></span>
+              </div>
+              <div class="tb-clock">
+                <div id="tb-time">17:05</div>
+                <div id="tb-date">28.12.2026</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Režim 2: Zamykací obrazovka -->
+          <div class="screen-view" id="view-lockscreen">
+            <img src="assets/wallpaper-lockscreen-lower.jpg" alt="Barevná 3D tapeta Antigravity na zamykací obrazovku" class="screen-bg" />
+            <div class="lock-overlay">
+              <div class="lock-time" id="lock-time">17:05</div>
+              <div class="lock-date" id="lock-date">pondělí 28. prosince</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moduly -->
+    <section class="section" id="moduly">
+      <div class="container">
+        <div class="section-head">
+          <h2>Šest jednotných modulů v jedné liště i samostatně</h2>
+          <p>Všechny prvky sdílejí centrální konfiguraci v <code>Variables.inc</code> a můžete je používat pohromadě v celovýškovém <strong>Dashboardu</strong>, nebo rozmístit po ploše samostatně.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Procesor a živý boost</div>
+            <p>Výpočet reálné frekvence v GHz přes Windows PerfMon (<code>Processor Information</code>) stejně jako ve Správci úloh, doplněný o model CPU, počet jader/vláken a časový graf.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Grafika (GPU a VRAM)</div>
+            <p>Nativní měření vytížení GPU přes <code>UsageMonitor</code> (<code>Alias=GPU</code>) bez nutnosti externích aplikací, součet vyhrazené a sdílené paměti GPU v GB a živý histogram.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Paměť (RAM)</div>
+            <p>Přehled obsazené a celkové paměti v GB, procentuální lišta s modrým přechodem, detail typu a frekvence (např. LPDDR5X 7500 MHz), volná kapacita a graf v čase.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Disk a živá aktivita</div>
+            <p>Sledování zaplnění systémového disku (GB i %), volného místa a reálné I/O aktivity (<code>% Disk Time</code>) vykreslené do plynulého časového grafu.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Síťový provoz</div>
+            <p>Aktuální rychlost stahování (▼) a odesílání (▲) s automatickým škálováním jednotek (B/s, kB/s, MB/s) a dvoubarevným modrým histogramem.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="fc-title"><span class="rm-pill"></span>Limity Antigravity</div>
+            <p>Přímé napojení na oficiální <code>agy usage --json</code> každých 60 s s lokální mezipamětí. Zobrazuje týdenní i 5h čerpání pro <strong>Gemini</strong> a <strong>Claude/GPT</strong> včetně dat resetu. Kliknutím na nadpis okamžitě obnovíte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tapety -->
+    <section class="section" id="tapety">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vlastní 3D tapety na míru (1920×1200 · 16:10)</h2>
+          <p>Navržené ve stylu Windows 11 Dark Bloom s hladkým TPDF ditherovaným pozadím bez pruhování a kompresních kostiček. Kliknutím obrázek zvětšíte.</p>
+        </div>
+
+        <div class="wallpaper-grid">
+          <article class="wp-card">
+            <button class="wp-thumb-btn" data-full="assets/wallpaper-desktop.jpg" data-caption="Plocha — Midnight Sapphire (1920×1200, logo mimo levý panel)">
+              <img src="assets/wallpaper-desktop.jpg" alt="Antigravity Desktop Wallpaper" loading="lazy" />
+              <span class="wp-zoom">Zvětšit náhled</span>
+            </button>
+            <div class="wp-body">
+              <h3>Plocha — Midnight Sapphire</h3>
+              <p>Levá čtvrtina zůstává čistě tmavá pro postranní panel Rainmeteru; modré 3D logo sedí přesně na střed volné plochy.</p>
+              <a class="btn btn-secondary btn-sm" href="https://raw.githubusercontent.com/stanislavkaska/desktop-monitor/main/wallpapers/Antigravity_Wallpaper.png" target="_blank" rel="noopener noreferrer">Stáhnout PNG (1920×1200)</a>
+            </div>
+          </article>
+
+          <article class="wp-card">
+            <button class="wp-thumb-btn" data-full="assets/wallpaper-lockscreen-lower.jpg" data-caption="Zamykací obrazovka — Barevné pod hodiny (1920×1200)">
+              <img src="assets/wallpaper-lockscreen-lower.jpg" alt="Antigravity Lock Screen Lower" loading="lazy" />
+              <span class="wp-zoom">Zvětšit náhled</span>
+            </button>
+            <div class="wp-body">
+              <h3>Zamykací obrazovka — Pod hodiny</h3>
+              <p>Barevné 3D vrstvené logo Antigravity posunuté mírně níže, aby hodiny zamykací obrazovky Windows 11 zůstaly na čistém pozadí.</p>
+              <a class="btn btn-secondary btn-sm" href="https://raw.githubusercontent.com/stanislavkaska/desktop-monitor/main/wallpapers/Antigravity_LockScreen_lower.png" target="_blank" rel="noopener noreferrer">Stáhnout PNG (1920×1200)</a>
+            </div>
+          </article>
+
+          <article class="wp-card">
+            <button class="wp-thumb-btn" data-full="assets/wallpaper-lockscreen.jpg" data-caption="Zamykací obrazovka — Barevné na střed (1920×1200)">
+              <img src="assets/wallpaper-lockscreen.jpg" alt="Antigravity Lock Screen Centered" loading="lazy" />
+              <span class="wp-zoom">Zvětšit náhled</span>
+            </button>
+            <div class="wp-body">
+              <h3>Zamykací obrazovka — Na střed</h3>
+              <p>Klasická symetrická varianta barevného 3D loga Antigravity přesně na střed obrazu, vhodná pro jakýkoli monitor.</p>
+              <a class="btn btn-secondary btn-sm" href="https://raw.githubusercontent.com/stanislavkaska/desktop-monitor/main/wallpapers/Antigravity_LockScreen.png" target="_blank" rel="noopener noreferrer">Stáhnout PNG (1920×1200)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instalace -->
+    <section class="section" id="instalace">
+      <div class="container">
+        <div class="section-head">
+          <h2>Instalace za 2 minuty</h2>
+          <p>Součástí repozitáře je automatický PowerShell skript <code>install.ps1</code>, který skiny zkopíruje, umí automaticky rozpoznat váš hardware a rovnou nastavit i tapety.</p>
+        </div>
+
+        <div class="steps-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>Nainstalujte Rainmeter 5.0+</h3>
+              <p>Stáhněte a nainstalujte nejnovější verzi <a href="https://www.rainmeter.net/" target="_blank" rel="noopener noreferrer">Rainmeteru</a> pro Windows.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Nainstalujte oficiální Antigravity CLI (<code>agy</code>)</h3>
+              <p>CLI automaticky sdílí přihlášení s aplikací Antigravity přes Windows Credential Manager a poskytuje příkaz <code>agy usage --json</code>.</p>
+              <div class="code-box">
+                <pre><code>irm https://antigravity.google/cli/install.ps1 | iex</code></pre>
+                <button class="copy-btn" data-copy="irm https://antigravity.google/cli/install.ps1 | iex">Kopírovat</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Naklonujte repozitář a spusťte instalátor</h3>
+              <p>Volitelné přepínače <code>-AutoDetectHardware</code> a <code>-ApplyWallpapers</code> automaticky vyplní váš CPU/GPU/RAM a nastaví tapetu plochy i zamykací obrazovky.</p>
+              <div class="code-box">
+                <pre><code>git clone https://github.com/stanislavkaska/desktop-monitor.git
+cd desktop-monitor
+.\install.ps1 -AutoDetectHardware -ApplyWallpapers -UseLowerLockScreen</code></pre>
+                <button class="copy-btn" data-copy="git clone https://github.com/stanislavkaska/desktop-monitor.git&#10;cd desktop-monitor&#10;.\install.ps1 -AutoDetectHardware -ApplyWallpapers -UseLowerLockScreen">Kopírovat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand">
+          <span class="brand-pill" aria-hidden="true"></span>
+          <span>Antigravity <strong>Monitor</strong></span>
+        </div>
+        <div class="footer-meta">
+          <span>Licence kódu: <a href="https://github.com/stanislavkaska/desktop-monitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></span>
+          <a href="https://github.com/stanislavkaska/desktop-monitor" target="_blank" rel="noopener noreferrer">github.com/stanislavkaska/desktop-monitor</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Neoficiální komunitní projekt pro osobní použití – není spojen se společnostmi Google, Microsoft, Anthropic, OpenAI ani AMD.
+        Tapety jsou vlastní nekomerční 3D variace; všechny ochranné známky a loga náleží jejich příslušným vlastníkům.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox pro zvětšení tapet -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Zavřít náhled">×</button>
+    <figure class="lightbox-fig">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
